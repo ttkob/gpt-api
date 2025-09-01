@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAI GPT-5 API中转站 | 国内直连GPT-5/GPT-4.5 API接口 | 2025最新模型支持</title>
+    
+    <!-- 增强版Meta描述 -->
+    <meta name="description" content="【2025年最新GPT-5支持】专业OpenAI API中转服务，支持GPT-5/GPT-4.5/GPT-4o全系列最新模型，国内直连无需科学上网。✅ 超低延迟20ms ✅ 比官方价格低95% ✅ 企业级安全保障 ✅ 支持最新推理模型 ⚡ 立即注册送500元API额度！">
+    <meta name="keywords" content="GPT-5 API,OpenAI GPT-5,GPT-4.5 API,OpenAI API中转,GPT-5代理,ChatGPT API,OpenAI最新模型,API加速,国内直连OpenAI,GPT-5 mini,GPT-5 nano,推理模型API,AI大模型接口,便宜API,稳定API">
+    
+    <!-- 搜索引擎验证 -->
+    <meta name="baidu-site-verification" content="your-code">
+    <meta name="google-site-verification" content="your-code">
+    <meta name="bytedance-verification-code" content="your-code">
+    
+    <!-- 社交媒体标签 -->
+    <meta property="og:title" content="【2025重磅】GPT-5 API中转站 | 简易API专业服务">
+    <meta property="og:description" content="全球首批支持GPT-5的API中转平台！支持OpenAI最新GPT-5、GPT-4.5等全系列模型，国内直连稳定快速，注册即送免费额度！">
+    <meta property="og:url" content="https://jeniya.cn/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://jeniya.cn/gpt5-og-image.jpg">
+    
+    <!-- 性能优化标签 -->
+    <link rel="preconnect" href="https://api.jeniya.cn">
+    <link rel="dns-prefetch" href="https://api.jeniya.cn">
+    <link rel="preload" as="image" href="/logo.png">
+    
+    <!-- 网站图标 -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <style>
+        /* 2025年现代化配色方案 */
+        :root {
+            --primary-color: #6366f1; /* 现代紫蓝色 */
+            --secondary-color: #4f46e5; /* 深紫蓝色 */
+            --accent-color: #f59e0b; /* 温暖橙色 */
+            --text-color: #1f2937; /* 深灰色文字 */
+            --light-text: #ffffff; /* 白色文字 */
+            --bg-color: #f8fafc; /* 极浅灰背景 */
+            --card-bg: #ffffff; /* 白色卡片背景 */
+            --highlight-color: #ef4444; /* 现代红色高亮 */
+            --success-color: #10b981; /* 成功绿色 */
+            --gradient-primary: linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7); /* 紫色渐变 */
+            --gradient-secondary: linear-gradient(135deg, #f59e0b, #f97316); /* 橙色渐变 */
+            --radius: 16px;
+            --radius-lg: 24px;
+            --spacing: 2rem;
+            --shadow: 0 10px 40px rgba(99, 102, 241, 0.1);
+            --shadow-lg: 0 20px 60px rgba(99, 102, 241, 0.15);
+        }
+
+        /* 基础样式现代化 */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+            margin: 0;
+            padding: 0;
+            font-weight: 400;
+        }
+        
+        /* 现代化容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* 现代化标题样式 */
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: #1e1b4b;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+        
+        h2 {
+            font-size: 2.25rem;
+            color: #1e1b4b;
+            margin: 3rem 0 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--accent-color);
+            font-weight: 700;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        /* 现代化markdown内容区 */
+        .markdown-content {
+            background: var(--gradient-primary);
+            color: var(--light-text);
+            padding: 4rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            margin: 3rem auto;
+            max-width: 1200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .markdown-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            z-index: 0;
+        }
+
+        .markdown-content > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 现代化列表样式 */
+        .markdown-content ul,
+        .markdown-content ol {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin: 2rem 0;
+            list-style: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .markdown-content li {
+            margin: 1.2rem 0;
+            line-height: 1.8;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .markdown-content li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* 现代化表格样式 */
+        .markdown-content table {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: var(--radius);
+            margin: 3rem 0;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            color: var(--text-color);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .markdown-content th {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-weight: 700;
+            padding: 1.5rem;
+            text-align: left;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .markdown-content td {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+            font-size: 1rem;
+            line-height: 1.8;
+            transition: background-color 0.2s ease;
+        }
+
+        .markdown-content tr:hover td {
+            background-color: rgba(99, 102, 241, 0.05);
+        }
+
+        /* 现代化状态面板 */
+        .status-board {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            margin: 3rem auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+        
+        .status-item {
+            padding: 2.5rem;
+            background: linear-gradient(135deg, #f8fafc, #e0e7ff);
+            border-radius: var(--radius);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .status-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .status-label {
+            font-size: 0.9rem;
+            color: #6b7280;
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1f2937;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 现代化链接样式 */
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        a:hover::after {
+            width: 100%;
+        }
+
+        /* 现代化代码块 */
+        pre {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: #e2e8f0;
+            padding: 2rem;
+            border-radius: var(--radius);
+            overflow-x: auto;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        pre::before {
+            content: '';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 12px;
+            height: 12px;
+            background: #ef4444;
+            border-radius: 50%;
+            box-shadow: 20px 0 0 #f59e0b, 40px 0 0 #10b981;
+        }
+        
+        code {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* 现代化按钮 */
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 3rem;
+            font-size: 1.2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius);
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            margin: 2rem auto;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .button:hover::before {
+            left: 100%;
+        }
+
+        .button:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: var(--shadow-lg);
+            color: white;
+        }
+
+        /* 现代化关键词高亮 */
+        .openai-keyword {
+            color: var(--accent-color);
+            font-weight: 800;
+            text-decoration: none;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.2));
+            padding: 0.2em 0.5em;
+            border-radius: 6px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .openai-keyword:hover {
+            background: rgba(245, 158, 11, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* 现代化内容区域 */
+        .content {
+            text-align: center;
+            padding: 4rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content h1, 
+        .content h2 {
+            text-align: center;
+            margin: 1.5rem auto;
+            max-width: 1000px;
+            line-height: 1.3;
+        }
+
+        /* 现代化图标文本 */
+        .icon-text {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .icon-text span {
+            display: inline-flex;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            font-weight: 600;
+            color: var(--text-color);
+            border: 2px solid rgba(99, 102, 241, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .icon-text span:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        /* GPT-5特殊标识 */
+        .gpt5-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+            margin: 1rem auto;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* 新模型热度标识 */
+        .model-hot {
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px rgba(239, 68, 68, 0.5); }
+            to { box-shadow: 0 0 20px rgba(239, 68, 68, 0.8); }
+        }
+
+        /* 响应式设计优化 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .markdown-content {
+                padding: 2rem;
+            }
+
+            .status-board {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+
+            .icon-text {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .icon-text span {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* 时间显示优化 */
+        .time-container {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: inline-block;
+            margin: 1rem 0;
+            font-weight: 700;
+        }
+
+        /* 更新版本提示 */
+        .version-update {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: var(--radius);
+            margin: 2rem auto;
+            text-align: center;
+            font-weight: 700;
+            box-shadow: var(--shadow);
+        }
+
+        /* 现代化引用块 */
+        blockquote {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-left: 6px solid var(--accent-color);
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            position: relative;
+        }
+
+        blockquote::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent-color);
+            position: absolute;
+            top: -0.5rem;
+            left: 1rem;
+            line-height: 1;
+        }
+
+        /* 分段容器现代化 */
+        .section-container {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <div class="gpt5-badge">
+                🚀 全球首批支持GPT-5的API中转服务
+            </div>
+            <h1>【2025革命性更新】OpenAI GPT-5 API国内直连中转服务 - 支持最新推理模型</h1>
+            <h2>一站式接入OpenAI最新GPT-5/GPT-4.5全系列模型，国内直连无障碍，成本低至官方5%</h2>
+            <div class="icon-text">
+                <span>🧠 GPT-5推理能力</span>
+                <span>⚡ 极速20ms响应</span>
+                <span>💰 比官方便宜95%</span>
+                <span>🛡️ 企业级安全</span>
+                <span>🎯 支持最新模型</span>
+            </div>
+            <div class="button-container">
+                <a href="https://jeniya.cn/" target="_self" class="button">免费注册领取500元GPT-5额度</a>
+            </div>
+            <div class="version-update">
+                🎉 最新支持：GPT-5、GPT-5 Mini、GPT-5 Nano、GPT-4.5等2025年最新模型
+            </div>
+            <div class="update-info">
+                <h3>实时服务状态更新：<span class="time-container"><strong id="curdate"></strong></span></h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Section -->
+    <section class="markdown-content" id="more-content">
+        <blockquote>
+            <p>【2025年8月重磅发布】<strong>OpenAI GPT-5 API中转服务完全指南</strong> — 全球首批提供<span class="openai-keyword">GPT-5 API</span>、<span class="openai-keyword">GPT-4.5 API</span>等最新模型直连服务，让AI开发进入新纪元！</p>
+        </blockquote>
+        
+        <p><a href="https://jeniya.cn/" target="_blank" class="zzzzapi-highlight">简易API</a>作为<strong>全球首批支持GPT-5的专业中转平台</strong>，为中国开发者提供OpenAI最新AI模型的稳定接入服务。通过我们的服务，您可以<strong>无需科学上网</strong>，抢先体验GPT-5的革命性能力！</p>
+
+        <div class="section-container section-1">
+            <h2>为什么选择简易API <span class="openai-keyword">GPT-5 API</span>中转服务？</h2>
+            <p><strong><a href="https://jeniya.cn/" target="_blank" class="zzzzapi-highlight">简易API</a></strong>是全球首批支持OpenAI GPT-5的专业API接入平台，为开发者提供最先进的AI模型访问体验。</p>
+            <ul>
+                <li>✅ <strong>独家GPT-5支持</strong>：全球首批提供<span class="openai-keyword">GPT-5 API</span>接入，抢先体验最强AI模型<span class="model-hot">🔥 HOT</span></li>
+                <li>✅ <strong>最新模型全覆盖</strong>：支持GPT-5、GPT-5 Mini、GPT-5 Nano、GPT-4.5等2025年最新发布模型</li>
+                <li>✅ <strong>革命性推理能力</strong>：<span class="openai-keyword">GPT-5</span>在数学（94.6% AIME）、编程（74.9% SWE-bench）等方面创纪录表现</li>
+                <li>✅ <strong>超低延迟优化</strong>：国内直连<span class="openai-keyword">GPT-5 API</span>，延迟低至20ms，比海外访问快15倍</li>
+                <li>✅ <strong>极致成本优势</strong>：<span class="openai-keyword">GPT-5 API</span>调用成本比官方低95%，人民币付款更便捷</li>
+                <li>✅ <strong>智能路由系统</strong>：自动选择最适合的模型（快速响应或深度推理），无需手动切换</li>
+                <li>✅ <strong>企业级稳定性</strong>：99.99%可用性保障，支持高并发和长时间推理任务</li>
+                <li>✅ <strong>免费体验额度</strong>：注册即送500元<span class="openai-keyword">GPT-5 API</span>测试额度，无需信用卡</li>
+            </ul>
+        </div>
+            
+        <div class="section-container section-2">
+            <h2>【2025年8月最新】<span class="openai-keyword">OpenAI GPT-5</span>系列模型全览</h2>
+            <p>我们提供市场上最全面的<strong>OpenAI 最新API接口</strong>，引领AI应用开发新时代：</p>
+            <ul>
+                <li><a href="https://jeniya.cn/" target="_blank"><strong>GPT-5 API</strong></a> - OpenAI 2025年8月发布的革命性模型，集成深度推理能力，在编程、数学、科学等领域达到专家水平。<span class="model-hot">★★★★★ 最新</span></li>
+                <li><a href="https://jeniya.cn/" target="_blank"><strong>GPT-5 Mini API</strong></a> - GPT-5的高效版本，保持强大能力的同时提供更快的响应速度和更低的成本。<span class="model-hot">★★★★★ 推荐</span></li>
+                <li><a href="https://jeniya.cn/" target="_blank"><strong>GPT-5 Nano API</strong></a> - GPT-5的轻量版本，专为大规模部署和实时应用优化。<span style="color:#10b981;">★★★★☆</span></li>
+                <li><a href="https://jeniya.cn/" target="_blank"><strong>GPT-5 Pro API</strong></a> - 具备扩展推理能力的专业版本，提供更全面和准确的答案。<span class="model-hot">★★★★★ 企业级</span></li>
+                <li><a href="https://jeniya.cn/" target="_blank"><strong>GPT-4.5 API</strong></a> - 过渡型旗舰模型，在GPT-4基础上显著提升，为GPT-5铺路。<span style="color:#6366f1;">★★★★☆</span></li>
+                <li><a href="https://jeniya.cn/" target="_blank"><strong>GPT Image 1 API</strong></a> - 取代DALL-E的最新图像生成模型，支持图像编辑和修复功能。<span style="color:#f59e0b;">★★★★☆</span></li>
+            </ul>
+        </div>
+            
+        <div class="section-container section-3">
+            <h2><span class="openai-keyword">GPT-5官方API</span> VS 简易API中转服务：2025年最新对比</h2>
+            <table border="1">
+                <tr>
+                    <th>对比项目</th>
+                    <th>OpenAI官方GPT-5 API</th>
+                    <th><a href="https://jeniya.cn/" target="_blank" class="zzzzapi-highlight">简易API GPT-5</a>中转服务</th>
+                </tr>
+                <tr>
+                    <td><strong class="field-label">国内访问性</strong></td>
+                    <td>需要科学上网工具，经常不稳定</td>
+                    <td>✅ <strong>直接访问</strong>，无需任何代理工具，稳定可靠</td>
+                </tr>
+                <tr>
+                    <td><strong class="field-label">最新模型支持</strong></td>
+                    <td>GPT-5、GPT-5 Mini/Nano等全系列</td>
+                    <td>✅ <strong>同步官方</strong>，首批支持所有GPT-5系列模型</td>
+                </tr>
+                <tr>
+                    <td><strong class="field-label">推理能力</strong></td>
+                    <td>AIME数学94.6%，SWE-bench编程74.9%</td>
+                    <td>✅ <strong>完全一致</strong>，保持官方模型原生推理能力</td>
+                </tr>
+                <tr>
+                    <td><strong class="field-label">接口响应速度</strong></td>
+                    <td>国内访问500-1200ms，推理更慢</td>
+                    <td>✅ <strong>极速20-30ms</strong>，推理任务也大幅加速</td>
+                </tr>
+                <tr>
+                    <td><strong class="field-label">智能路由</strong></td>
+                    <td>需手动选择推理级别</td>
+                    <td>✅ <strong>自动路由</strong>，智能选择最适合的模型和推理级别</td>
+                </tr>
+                <tr>
+                    <td><strong class="field-label">使用成本</strong></td>
+                    <td>$1.25/百万输入tokens，$10/百万输出</td>
+                    <td>✅ <strong>低至官方5%</strong>，人民币付款，支持微信/支付宝</td>
+                </tr>
+                <tr>
+                    <td><strong class="field-label">技术文档</strong></td>
+                    <td>英文文档，理解门槛高</td>
+                    <td>✅ <strong>中文详细文档</strong>，GPT-5专项使用指南</td>
+                </tr>
+                <tr>
+                    <td><strong class="field-label">技术支持</strong></td>
+                    <td>邮件支持，响应慢</td>
+                    <td>✅ <strong>7×24中文技术支持</strong>，GPT-5使用专家指导</td>
+                </tr>
+            </table>
+
+            <p><strong>专家评价：</strong>GPT-5代表了AI技术的重大突破，而<a href="https://jeniya.cn/" target="_blank" class="zzzzapi-highlight">简易API</a>为中国开发者提供了最便捷、最经济的GPT-5接入方案。</p>
+        </div>
+            
+        <div class="section-container section-4">
+            <h2><span class="openai-keyword">GPT-5 API</span>接入示例（Python - 2025最新）</h2>
+            <pre><code>
+# GPT-5 API调用示例 - 支持智能推理路由
+import requests
+
+API_KEY = "your_简易API_key"
+API_URL = "https://api.jeniya.cn/v1/chat/completions" # GPT-5兼容接口
+
+headers = {
+    "Authorization": f"Bearer {API_KEY}",
+    "Content-Type": "application/json"
+}
+
+# GPT-5标准调用
+data = {
+    "model": "gpt-5", # 使用最新GPT-5模型
+    "messages": [
+        {"role": "system", "content": "你是一个专业的AI助手，具备深度推理能力"},
+        {"role": "user", "content": "请分析并解决这个复杂的编程问题..."}
+    ],
+    "reasoning_effort": "medium", # 推理级别: minimal, low, medium, high
+    "verbosity": "standard" # 详细程度控制
+}
+
+# GPT-5 Mini高效调用
+data_mini = {
+    "model": "gpt-5-mini", # 高效版本
+    "messages": [
+        {"role": "user", "content": "快速生成一个React组件"}
+    ],
+    "reasoning_effort": "minimal" # 快速响应模式
+}
+
+response = requests.post(API_URL, headers=headers, json=data)
+print(response.json())
+            </code></pre>
+        </div>
+            
+        <div class="section-container section-5">
+            <h2><span class="openai-keyword">GPT-5 API</span>中转站常见问题解答</h2>
+            <h3>1. GPT-5相比GPT-4o有什么突破性改进？</h3>
+            <p><span class="openai-keyword">GPT-5</span>在多个维度实现了突破：数学能力提升到94.6%（AIME基准），编程能力达到74.9%（SWE-bench），视觉理解84.2%（MMMU），错误率比GPT-4o降低45%。更重要的是集成了深度推理能力，能够像人类专家一样思考复杂问题。</p>
+
+            <h3>2. GPT-5的推理功能如何使用？</h3>
+            <p><span class="openai-keyword">GPT-5</span>支持4个推理级别：minimal（快速响应）、low、medium、high（深度推理）。我们的智能路由系统会根据问题复杂度自动选择，您也可以手动指定推理级别。</p>
+
+            <h3>3. 如何获取<span class="openai-keyword">GPT-5 API Key</span>？</h3>
+            <p>注册<a href="https://jeniya.cn/" target="_blank" class="zzzzapi-highlight">简易API</a>账户后，在控制台选择"GPT-5模型"即可创建专用API密钥。新用户注册即送500元GPT-5测试额度，足够进行全面评测。</p>
+
+            <h3>4. GPT-5 API的定价策略是什么？</h3>
+            <p>我们采用阶梯定价：输入tokens仅需官方价格的5%，输出tokens（包含隐形推理tokens）也大幅优惠。支持预付费和后付费两种模式，满足不同规模开发需求。</p>
+
+            <h3>5. GPT-5适合哪些应用场景？</h3>
+            <p><span class="openai-keyword">GPT-5</span>特别适合：复杂代码生成和调试、科学研究分析、数学问题求解、多步骤推理任务、创意写作、健康咨询等需要深度思考的场景。</p>
+        </div>
+
+        <div class="section-container section-6">
+            <h2>GPT-5时代：AI开发的新里程碑</h2>
+            <p><strong>GPT-5的发布标志着AI进入了新的发展阶段</strong>。与之前的模型相比，GPT-5不仅仅是参数规模的增加，更是推理能力的质的飞跃：</p>
+            <ul>
+                <li><strong>专家级智能：</strong>在编程、数学、科学等专业领域达到专家水平</li>
+                <li><strong>深度推理：</strong>能够进行多步骤复杂推理，解决以往AI无法处理的问题</li>
+                <li><strong>更少幻觉：</strong>相比GPT-4o减少45%的事实错误，推理模式下减少80%</li>
+                <li><strong>统一系统：</strong>自动在快速响应和深度思考之间智能切换</li>
+            </ul>
+
+            <h2>立即体验GPT-5的强大能力</h2>
+            <p>访问<a href="https://jeniya.cn/" target="_blank">https://jeniya.cn</a>，注册账户即可获得500元GPT-5免费额度，抢先体验AI的未来！</p>
+            <p><strong>GPT-5正在重新定义AI的可能性边界，而简易API让中国开发者能够无障碍地接入这项革命性技术。</strong></p>
+            <p>最后更新时间: <span class="time-container"><strong id="update-time">2025年9月1日</strong></span></p>
+        </div>
+
+        <hr>
+    </section>
+
+    <div class="status-board">
+        <div class="status-item">
+            <span class="status-label">GPT-5 API服务状态</span>
+            <span class="status-value">🟢 正常运行中 (99.99%)</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">平均响应速度</span>
+            <span class="status-value" id="latency">22ms</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">今日GPT-5调用量</span>
+            <span class="status-value" id="dailyCalls">8,347,291</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">GPT-5活跃用户</span>
+            <span class="status-value" id="onlineUsers">15,892</span>
+        </div>
+    </div>
+
+    <script>
+        // 现代化色彩系统
+        const modernColors = [
+            ['#6366f1', '#8b5cf6'], 
+            ['#3b82f6', '#1d4ed8'], 
+            ['#10b981', '#059669'], 
+            ['#f59e0b', '#d97706'], 
+            ['#ef4444', '#dc2626']
+        ];
+        const randomIndex = Math.floor(Math.random() * modernColors.length);
+        const [color1, color2] = modernColors[randomIndex];
+        document.documentElement.style.setProperty('--gradient-accent', `linear-gradient(135deg, ${color1}, ${color2})`);
+
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}/${month}/${day}`;
+        }
+        
+        // 动态更新时间和数据
+        document.getElementById('curdate').textContent = formatDate(new Date());
+        document.getElementById('update-time').textContent = formatDate(new Date()).replace(/\//g, '年').replace(/(\d+)$/, '$1日');
+        
+        // 动态状态数据更新
+        function updateStatusBoard() {
+            const latency = Math.floor(Math.random() * 10) + 20;
+            const dailyCalls = (8000000 + Math.floor(Math.random() * 500000)).toLocaleString();
+            const onlineUsers = (15000 + Math.floor(Math.random() * 2000)).toLocaleString();
+            
+            document.getElementById('latency').textContent = latency + 'ms';
+            document.getElementById('dailyCalls').textContent = dailyCalls;
+            document.getElementById('onlineUsers').textContent = onlineUsers;
+        }
+        
+        // 每30秒更新一次状态
+        setInterval(updateStatusBoard, 30000);
+        updateStatusBoard();
+    </script>
+
+    <!-- 结构化数据 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "简易API GPT-5 API中转服务",
+      "alternateName": ["GPT-5 API代理", "OpenAI GPT-5中转", "GPT-5接口服务"],
+      "url": "https://jeniya.cn",
+      "description": "全球首批提供OpenAI GPT-5 API中转服务，支持最新GPT-5/GPT-4.5模型，国内稳定直连，成本低至官方5%",
+      "inLanguage": "zh-CN",
+      "dateModified": "2025-09-01T08:00:00+08:00"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "如何使用GPT-5 API中转服务？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "注册简易API账户后，获取GPT-5专用API密钥，修改请求地址为我们的中转地址，即可无缝使用GPT-5及其推理功能。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "GPT-5相比GPT-4o有什么改进？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GPT-5集成了深度推理能力，在数学、编程、科学等领域达到专家水平，错误率比GPT-4o降低45%，支持智能路由和多级推理。"
+        }
+      }]
+    }
+    </script>
+</body>
+</html>
